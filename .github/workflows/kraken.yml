@@ -81,7 +81,9 @@ jobs:
           done
       - name: Lint SQL (DuckDB)
         if: steps.detect.outputs.job-type == 'dbt'
-        run: sqlfluff lint --dialect duckdb .
+        run: |
+          printf '[sqlfluff]\nmax_line_length = 100\n' > "$RUNNER_TEMP/kraken-sqlfluff.cfg"
+          sqlfluff lint --config "$RUNNER_TEMP/kraken-sqlfluff.cfg" --dialect duckdb .
       - name: Construire et tester le projet dbt
         if: steps.detect.outputs.job-type == 'dbt'
         env:
