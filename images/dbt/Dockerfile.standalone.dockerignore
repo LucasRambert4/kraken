@@ -1,0 +1,8 @@
+.git
+.github
+.venv
+requirements-dev.txt
+target
+logs
+dbt_packages
+*.duckdb
