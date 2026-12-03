@@ -128,7 +128,7 @@ jobs:
         if: steps.dockerfile.outputs.path == 'platform/images/dbt/Dockerfile.standalone'
         uses: actions/checkout@v7
         with:
-          repository: LucasRambert4/kraken
+          repository: ${{ job.workflow_repository }}
           ref: ${{ job.workflow_sha }}
           path: platform
           persist-credentials: false
@@ -165,14 +165,14 @@ jobs:
       - name: Kraken repo (render_dag.py)
         uses: actions/checkout@v7
         with:
-          repository: ${{ github.repository_owner }}/kraken
+          repository: ${{ job.workflow_repository }}
           # Le code qui manipule la clé de déploiement est celui du workflow appelé, pas la branche par défaut.
           ref: ${{ job.workflow_sha }}
           path: kraken
       - name: deployments repo (deploy key A)
         uses: actions/checkout@v7
         with:
-          repository: ${{ github.repository_owner }}/deployments
+          repository: LucasRambert4/deployments
           ssh-key: ${{ secrets.KRAKEN_DEPLOY_KEY }}
           path: deployments
       - name: Rendre le DAG dev et le pousser
